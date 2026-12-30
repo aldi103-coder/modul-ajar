@@ -3,1059 +3,431 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modul Ajar Interaktif: Teks Deskripsi — Jelajah Nusantara</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Modul Ajar Interaktif - Teks Deskripsi | SMP Terpadu Al-Aziziyah</title>
   <style>
     :root {
-      --ocean: #0F4C5C;
-      --terracotta: #E36414;
-      --cream: #FFFDF7;
-      --emerald: #2A9D8F;
-      --ink: #1E293B;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --water: #0284c7;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* Header & Profil */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 2rem 1.25rem;
+      text-align: center;
+    }
+    .profile-card {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      background: rgba(255,255,255,0.12);
+      padding: 1.25rem;
+      border-radius: 16px;
+      backdrop-filter: blur(6px);
+    }
+    .profile-card img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      background: #e2e8f0;
+    }
+    .profile-info { text-align: left; max-width: 480px; }
+    .profile-info h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
     }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--cream);
-      color: var(--ink);
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
+    /* Navigasi Tab */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #fff;
+      padding: 0.75rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-
-    /* Highlight colors for Laboratorium Teks */
-    .hl-none {
-      background-color: transparent;
-      border-bottom: 2px dotted transparent;
-    }
-    .hl-identifikasi {
-      background-color: #DBEAFE;
-      border-bottom: 2px solid #2563EB;
-      color: #1E3A8A;
-    }
-    .hl-deskripsi {
-      background-color: #D1FAE5;
-      border-bottom: 2px solid #059669;
-      color: #064E3B;
-    }
-    .hl-simpulan {
-      background-color: #FEF3C7;
-      border-bottom: 2px solid #D97706;
-      color: #78350F;
-    }
-    .hl-citraan {
-      background-color: #FCE7F3;
-      border-bottom: 2px solid #DB2777;
-      color: #831843;
-    }
-    .hl-majas {
-      background-color: #EDE9FE;
-      border-bottom: 2px solid #7C3AED;
-      color: #4C1D95;
-    }
-
-    .sentence-chip {
-      cursor: pointer;
-      padding: 2px 4px;
-      border-radius: 6px;
-      transition: all 0.18s ease;
-      display: inline;
-      line-height: 1.9;
-    }
-    .sentence-chip:hover {
-      filter: brightness(0.95);
-      box-shadow: 0 0 0 2px rgba(15, 76, 92, 0.2);
-    }
-    .sentence-selected {
-      box-shadow: 0 0 0 2.5px var(--terracotta) !important;
+    nav button, nav a.btn-nav {
+      border: none;
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
       font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.2s;
     }
+    nav button.active, nav button:hover { background: var(--primary); color: #fff; }
+    nav a.btn-jamur { background: #dc2626; color: #fff; }
+    nav a.btn-jamur:hover { background: #b91c1c; }
 
-    /* Smooth tab fade */
-    .fade-in {
-      animation: fadeIn 0.25s ease-in-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    /* Konten Utama */
+    main { max-width: 900px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
+    .section { display: none; background: var(--card); padding: 1.5rem; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+    .section.active { display: block; }
+    h2 { color: var(--primary-dark); margin-bottom: 0.75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 10px; }
 
-    /* Print styling for LKPD Digital */
+    /* Kuis Petualangan Air Terjun */
+    .river-stage {
+      position: relative;
+      background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 60%, #0369a1 100%);
+      border-radius: 14px;
+      padding: 1.5rem 1rem;
+      margin: 1rem 0;
+      overflow: hidden;
+      min-height: 170px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .waterfall {
+      position: absolute;
+      right: 8px;
+      top: 0;
+      bottom: 0;
+      width: 90px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(224,242,254,0.9), rgba(255,255,255,0.95));
+      border-left: 4px solid #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #0369a1;
+      text-align: center;
+      font-size: 0.75rem;
+      padding: 4px;
+      border-radius: 0 14px 14px 0;
+    }
+    .stones-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      width: calc(100% - 95px);
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .stone {
+      width: 58px;
+      height: 36px;
+      background: #94a3b8;
+      border-radius: 50% 50% 40% 40%;
+      border-bottom: 5px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      position: relative;
+      transition: transform 0.3s;
+    }
+    .stone.passed { background: #10b981; border-bottom-color: #047857; }
+    .player-avatar {
+      position: absolute;
+      top: -42px;
+      font-size: 2rem;
+      transition: transform 0.3s;
+      animation: bounce 0.6s infinite alternate;
+    }
+    @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+    .quiz-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 1.25rem; border-radius: 12px; }
+    .options { display: grid; gap: 0.6rem; margin-top: 0.9rem; }
+    .opt-btn {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #f0fdfa; }
+    .feedback { margin-top: 0.9rem; padding: 0.75rem; border-radius: 8px; font-weight: 600; display: none; }
+    .feedback.ok { display: block; background: #dcfce7; color: #166534; }
+    .feedback.no { display: block; background: #fee2e2; color: #991b1b; }
+
+    /* LKPD Form */
+    label { display: block; font-weight: 600; margin: 0.8rem 0 0.25rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
     @media print {
-      body {
-        background: #FFFFFF !important;
-        color: #000000 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-only {
-        display: block !important;
-      }
-      #section-lkpd {
-        display: block !important;
-      }
-      main {
-        margin: 0 !important;
-        padding: 0 !important;
-        max-width: 100% !important;
-      }
-      .lkpd-card {
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-      }
-      textarea, input, select {
-        border: 1px solid #94a3b8 !important;
-        background: #FFFFFF !important;
-      }
-    }
-    .print-only {
-      display: none;
+      header, nav, #materi, #kuis, .no-print { display: none !important; }
+      #lkpd { display: block !important; box-shadow: none; padding: 0; }
+      body { background: #fff; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- TOP HEADER & MOBILE NAV TOGGLE -->
-  <header class="no-print sticky top-0 z-40 bg-[#0F4C5C] text-white shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-[#E36414] flex items-center justify-center flex-shrink-0 shadow-sm">
-          <!-- Inline SVG Kompas Nusantara -->
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" />
-          </svg>
-        </div>
-        <div class="truncate">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">Jelajah Nusantara</h1>
-          <p class="text-[11px] text-teal-100 truncate">Modul Ajar Interaktif • Bahasa Indonesia Kelas VII</p>
-        </div>
+<header>
+  <div class="profile-card">
+    <img src="foto-aldi.jpg" alt="Foto Aldi Abdul Muktadir" onerror="this.src='https://via.placeholder.com/110?text=Aldi'" />
+    <div class="profile-info">
+      <span class="badge">Bahasa Indonesia • Fase D (Kelas VII)</span>
+      <h1>Modul Ajar Interaktif: Teks Deskripsi</h1>
+      <p><strong>Penyusun:</strong> Aldi Abdul Muktadir (NIM: 2601049001)</p>
+      <p><strong>Sekolah:</strong> SMP Terpadu Al-Aziziyah</p>
+      <p style="font-size:0.85rem; opacity:0.9;">Fokus Wisata Lokal: Curug Manglid &amp; Pantai Palabuhanratu</p>
+    </div>
+  </div>
+</header>
+
+<nav class="no-print">
+  <button class="active" onclick="showTab('materi', this)">📚 Materi &amp; Lab Teks</button>
+  <button onclick="showTab('kuis', this)">🌊 Petualangan Air Terjun</button>
+  <button onclick="showTab('lkpd', this)">📝 LKPD Digital</button>
+  <a class="btn-nav btn-jamur" href="https://lucent-lollipop-b8f32b.netlify.app/" target="_blank">🍄 Gim Jamur Nusantara</a>
+</nav>
+
+<main>
+  <!-- TAB 1: MATERI -->
+  <section id="materi" class="section active">
+    <h2>Jelajah Teks Deskripsi Lokal</h2>
+    <p>Teks deskripsi menggambarkan objek secara rinci sehingga pembaca seolah-olah melihat, mendengar, dan merasakan langsung objek tersebut.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Struktur Teks Deskripsi</h3>
+        <ul>
+          <li><strong>Identifikasi:</strong> Nama objek, lokasi, dan gambaran umum.</li>
+          <li><strong>Deskripsi Bagian:</strong> Rincian bagian objek dengan pancaindra.</li>
+          <li><strong>Simpulan/Kesan:</strong> Tanggapan atau kekaguman penulis.</li>
+        </ul>
       </div>
-
-      <div class="hidden md:flex items-center gap-2 text-xs font-medium">
-        <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">Fase D</span>
-        <span class="px-3 py-1 rounded-full bg-[#2A9D8F] text-white font-semibold">Teks Deskripsi</span>
+      <div class="card">
+        <h3>Contoh: Curug Manglid</h3>
+        <p><em>"Gemuruh air terjun Curug Manglid terdengar nyaring di antara rimbunnya pepohonan. Percikan airnya yang dingin seketika menyegarkan wajah setiap pengunjung."</em></p>
+        <small>Citraan: Pendengaran &amp; Perabaan.</small>
       </div>
+      <div class="card">
+        <h3>Contoh: Pantai Palabuhanratu</h3>
+        <p><em>"Ombak besar di Pantai Palabuhanratu berlari mengejar bibir pantai yang berpasir hangat, sementara langit senja memancarkan warna jingga keemasan."</em></p>
+        <small>Majas: Personifikasi &amp; Citraan Penglihatan.</small>
+      </div>
+    </div>
+  </section>
 
-      <!-- Mobile menu button -->
-      <button id="mobile-menu-btn" onclick="toggleMobileNav()" class="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 focus:outline-none" aria-label="Buka navigasi">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+  <!-- TAB 2: KUIS PETUALANGAN AIR TERJUN -->
+  <section id="kuis" class="section">
+    <h2>🌊 Kuis Petualangan: Melompati Batu ke Curug Manglid</h2>
+    <p>Jawab setiap soal dengan benar agar penjelajah bisa melompati batu dan sampai di <strong>Air Terjun Curug Manglid</strong>!</p>
+
+    <div class="river-stage">
+      <div class="stones-row" id="stonesRow"></div>
+      <div class="waterfall">CURUG<br>MANGLID<br>💧✨</div>
     </div>
 
-    <!-- Navigation Tabs (Desktop) -->
-    <nav class="hidden md:block bg-[#0B3B48] border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto">
-        <button onclick="switchSection('beranda')" data-nav="beranda" class="nav-tab px-4 py-3 text-sm font-semibold border-b-2 border-[#E36414] text-white whitespace-nowrap flex items-center gap-2 transition">
-          <span>🏠</span> Beranda
-        </button>
-        <button onclick="switchSection('materi')" data-nav="materi" class="nav-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-teal-100 hover:text-white whitespace-nowrap flex items-center gap-2 transition">
-          <span>📘</span> Materi Inti
-        </button>
-        <button onclick="switchSection('lab')" data-nav="lab" class="nav-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-teal-100 hover:text-white whitespace-nowrap flex items-center gap-2 transition">
-          <span>🔬</span> Laboratorium Teks
-        </button>
-        <button onclick="switchSection('lkpd')" data-nav="lkpd" class="nav-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-teal-100 hover:text-white whitespace-nowrap flex items-center gap-2 transition">
-          <span>📝</span> LKPD Digital
-        </button>
-        <button onclick="switchSection('refleksi')" data-nav="refleksi" class="nav-tab px-4 py-3 text-sm font-medium border-b-2 border-transparent text-teal-100 hover:text-white whitespace-nowrap flex items-center gap-2 transition">
-          <span>🎯</span> Refleksi &amp; Kuis
-        </button>
-      </div>
-    </nav>
+    <div class="quiz-box" id="quizBox">
+      <div id="questionCounter" style="font-weight:700; color:var(--primary); margin-bottom:0.35rem;"></div>
+      <h3 id="questionText"></h3>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <button class="btn-primary" id="nextBtn" style="display:none;" onclick="nextQuestion()">Lompat ke Soal Berikutnya ➜</button>
+    </div>
+  </section>
 
-    <!-- Mobile Navigation Drawer -->
-    <nav id="mobile-nav" class="hidden md:hidden bg-[#0B3B48] border-t border-white/10 px-4 py-3 space-y-1">
-      <button onclick="switchSection('beranda'); toggleMobileNav();" data-nav-mobile="beranda" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#E36414] text-white flex items-center gap-2">
-        <span>🏠</span> Beranda
-      </button>
-      <button onclick="switchSection('materi'); toggleMobileNav();" data-nav-mobile="materi" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-teal-100 hover:bg-white/10 flex items-center gap-2">
-        <span>📘</span> Materi Inti
-      </button>
-      <button onclick="switchSection('lab'); toggleMobileNav();" data-nav-mobile="lab" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-teal-100 hover:bg-white/10 flex items-center gap-2">
-        <span>🔬</span> Laboratorium Teks
-      </button>
-      <button onclick="switchSection('lkpd'); toggleMobileNav();" data-nav-mobile="lkpd" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-teal-100 hover:bg-white/10 flex items-center gap-2">
-        <span>📝</span> LKPD Digital
-      </button>
-      <button onclick="switchSection('refleksi'); toggleMobileNav();" data-nav-mobile="refleksi" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-teal-100 hover:bg-white/10 flex items-center gap-2">
-        <span>🎯</span> Refleksi &amp; Kuis
-      </button>
-    </nav>
-  </header>
+  <!-- TAB 3: LKPD DIGITAL -->
+  <section id="lkpd" class="section">
+    <h2>📝 LKPD Digital Teks Deskripsi</h2>
+    <p>Tulis teks deskripsi bertema wisata lokal. Setelah selesai, klik <strong>Cetak / Simpan ke PDF</strong> lalu kirimkan file PDF-nya ke guru.</p>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <label for="nama">Nama Siswa</label>
+    <input id="nama" type="text" placeholder="Contoh: Siti Aminah" />
 
-    <!-- ==========================================
-         SECTION 1: BERANDA
-    =========================================== -->
-    <section id="section-beranda" class="fade-in space-y-6">
-      <!-- Hero Banner -->
-      <div class="rounded-3xl bg-gradient-to-br from-[#0F4C5C] via-[#145C6F] to-[#2A9D8F] text-white p-6 sm:p-10 shadow-lg relative overflow-hidden">
-        <div class="relative z-10 max-w-3xl space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold">
-            <span>✨</span> Kurikulum Merdeka • Pembelajaran Mendalam (Deep Learning)
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
-            Modul Ajar Interaktif:<br />
-            <span class="text-[#FFD166]">Teks Deskripsi — Jelajah Nusantara</span>
-          </h2>
-          <p class="text-sm sm:text-base text-teal-50 leading-relaxed">
-            Ayo menjelajahi keindahan alam dan kearifan lokal Indonesia melalui bahasa yang hidup, puitis, dan tepat kaidah. Pelajari materi, bedah teks di laboratorium, kerjakan LKPD digital, dan uji pemahamanmu!
-          </p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <button onclick="switchSection('materi')" class="px-5 py-2.5 rounded-xl bg-[#E36414] hover:bg-[#c8550f] text-white text-sm font-bold shadow-md transition">
-              Mulai Belajar Materi →
-            </button>
-            <button onclick="switchSection('lab')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-semibold transition">
-              Coba Laboratorium Teks
-            </button>
-          </div>
-        </div>
-      </div>
+    <label for="kelas">Kelas</label>
+    <input id="kelas" type="text" placeholder="Contoh: VII A" />
 
-      <!-- Identitas Modul Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs font-semibold text-[#0F4C5C] uppercase tracking-wider">Mata Pelajaran</p>
-          <p class="text-base font-bold mt-1">Bahasa Indonesia</p>
-          <p class="text-xs text-slate-500 mt-0.5">Fase D • Kelas VII Semester Ganjil</p>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs font-semibold text-[#2A9D8F] uppercase tracking-wider">Tema Utama</p>
-          <p class="text-base font-bold mt-1">Jelajah Nusantara</p>
-          <p class="text-xs text-slate-500 mt-0.5">Bab 1: Teks Deskripsi Wisata &amp; Budaya</p>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs font-semibold text-[#E36414] uppercase tracking-wider">Alokasi Waktu</p>
-          <p class="text-base font-bold mt-1">2 Pertemuan (4 × 40')</p>
-          <p class="text-xs text-slate-500 mt-0.5">Model: Discovery Learning / PjBL</p>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">Profil Lulusan</p>
-          <p class="text-base font-bold mt-1">Kritis &amp; Kreatif</p>
-          <p class="text-xs text-slate-500 mt-0.5">Mandiri, Kolaborasi, Komunikasi</p>
-        </div>
-      </div>
+    <label for="objek">Pilih Objek Wisata Lokal</label>
+    <select id="objek">
+      <option value="Curug Manglid">Curug Manglid</option>
+      <option value="Pantai Palabuhanratu">Pantai Palabuhanratu</option>
+      <option value="Wisata/Budaya Lokal Lainnya">Wisata/Budaya Lokal Lainnya</option>
+    </select>
 
-      <!-- CP & TP ABCD -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-lg bg-[#0F4C5C]/10 text-[#0F4C5C] flex items-center justify-center font-bold">CP</span>
-            <h3 class="text-lg font-bold text-[#0F4C5C]">Capaian Pembelajaran (Fase D)</h3>
-          </div>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Peserta didik mampu memahami informasi berupa gagasan, pikiran, pandangan, arahan atau pesan dari berbagai jenis teks (deskripsi, narasi, puisi, eksplanasi, dan eksposisi) dari teks visual dan audiovisual untuk menemukan makna yang tersurat dan tersirat. Peserta didik mampu menulis gagasan, pikiran, pandangan, arahan atau pesan tertulis untuk berbagai tujuan secara logis, kritis, dan kreatif.
-          </p>
-        </div>
+    <label for="identifikasi">1. Identifikasi (Gambaran Umum &amp; Lokasi)</label>
+    <textarea id="identifikasi" rows="3" placeholder="Perkenalkan nama dan lokasi objek wisata..."></textarea>
 
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-lg bg-[#E36414]/15 text-[#E36414] flex items-center justify-center font-bold">TP</span>
-            <h3 class="text-lg font-bold text-[#0F4C5C]">Tujuan Pembelajaran (ABCD)</h3>
-          </div>
-          <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
-            <li class="flex gap-2">
-              <span class="flex-shrink-0 w-5 h-5 rounded-full bg-[#2A9D8F] text-white text-xs font-bold flex items-center justify-center mt-0.5">1</span>
-              <span>Melalui eksplorasi materi dan Laboratorium Teks (<strong class="text-[#0F4C5C]">C</strong>), peserta didik (<strong class="text-[#0F4C5C]">A</strong>) dapat menganalisis struktur dan kaidah kebahasaan teks deskripsi (<strong class="text-[#0F4C5C]">B</strong>) dengan ketepatan minimal 80% (<strong class="text-[#0F4C5C]">D</strong>).</span>
-            </li>
-            <li class="flex gap-2">
-              <span class="flex-shrink-0 w-5 h-5 rounded-full bg-[#E36414] text-white text-xs font-bold flex items-center justify-center mt-0.5">2</span>
-              <span>Melalui LKPD Digital dan diskusi kelompok (<strong class="text-[#0F4C5C]">C</strong>), peserta didik (<strong class="text-[#0F4C5C]">A</strong>) dapat menyusun satu teks deskripsi bertema wisata atau kearifan lokal Nusantara (<strong class="text-[#0F4C5C]">B</strong>) secara logis, kreatif, dan sesuai kaidah EYD V (<strong class="text-[#0F4C5C]">D</strong>).</span>
-            </li>
-          </ul>
-        </div>
-      </div>
+    <label for="deskripsi">2. Deskripsi Bagian (Gunakan Citraan Pancaindra &amp; Majas)</label>
+    <textarea id="deskripsi" rows="5" placeholder="Ceritakan apa yang terlihat, terdengar, tercium, dan terasa..."></textarea>
 
-      <!-- Peta Konsep Interaktif -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 class="text-lg font-bold text-[#0F4C5C]">Peta Konsep Interaktif</h3>
-            <p class="text-xs text-slate-500">Klik salah satu kotak konsep di bawah ini untuk melihat penjelasan singkat dan langsung menuju materinya.</p>
-          </div>
-          <span class="text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-medium self-start">Interaktif</span>
-        </div>
+    <label for="simpulan">3. Simpulan / Kesan Penulis</label>
+    <textarea id="simpulan" rows="3" placeholder="Tuliskan kesan atau ajakan untuk menjaga tempat tersebut..."></textarea>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <button onclick="selectConcept(0)" class="concept-node text-left p-4 rounded-xl border-2 border-[#0F4C5C] bg-[#0F4C5C]/5 hover:bg-[#0F4C5C]/10 transition">
-            <div class="text-xl mb-1">💡</div>
-            <p class="text-sm font-bold text-[#0F4C5C]">1. Pengertian &amp; Tujuan</p>
-            <p class="text-xs text-slate-600 mt-1">Melukiskan objek secara nyata.</p>
-          </button>
-          <button onclick="selectConcept(1)" class="concept-node text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-[#2A9D8F] transition">
-            <div class="text-xl mb-1">🏗️</div>
-            <p class="text-sm font-bold text-[#0F4C5C]">2. Struktur Teks</p>
-            <p class="text-xs text-slate-600 mt-1">Identifikasi, Bagian, Simpulan.</p>
-          </button>
-          <button onclick="selectConcept(2)" class="concept-node text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-[#E36414] transition">
-            <div class="text-xl mb-1">👁️</div>
-            <p class="text-sm font-bold text-[#0F4C5C]">3. Citraan Pancaindra</p>
-            <p class="text-xs text-slate-600 mt-1">5 indra menghidupkan suasana.</p>
-          </button>
-          <button onclick="selectConcept(3)" class="concept-node text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-purple-500 transition">
-            <div class="text-xl mb-1">✨</div>
-            <p class="text-sm font-bold text-[#0F4C5C]">4. Majas Perbandingan</p>
-            <p class="text-xs text-slate-600 mt-1">Personifikasi, Metafora, Simile.</p>
-          </button>
-          <button onclick="selectConcept(4)" class="concept-node text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-amber-500 transition">
-            <div class="text-xl mb-1">✍️</div>
-            <p class="text-sm font-bold text-[#0F4C5C]">5. Kaidah EYD V</p>
-            <p class="text-xs text-slate-600 mt-1">Kata depan di, Kapital, Koma.</p>
-          </button>
-        </div>
+    <button class="btn-primary no-print" onclick="window.print()">🖨️ Cetak / Simpan ke PDF</button>
+  </section>
+</main>
 
-        <div id="concept-detail-box" class="rounded-xl bg-[#FFFDF7] border border-[#0F4C5C]/20 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p id="concept-title" class="text-sm font-bold text-[#0F4C5C]">1. Pengertian &amp; Tujuan Teks Deskripsi</p>
-            <p id="concept-desc" class="text-sm text-slate-700 mt-1">Teks deskripsi bertujuan menggambarkan suatu objek (tempat wisata, benda, atau budaya) secara terperinci sehingga pembaca seolah-olah melihat, mendengar, dan merasakannya sendiri.</p>
-          </div>
-          <button onclick="goToMateriFromConcept()" class="flex-shrink-0 px-4 py-2 rounded-lg bg-[#0F4C5C] hover:bg-[#0b3b48] text-white text-xs font-bold transition">
-            Buka Materi →
-          </button>
-        </div>
-      </div>
-    </section>
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
 
-    <!-- ==========================================
-         SECTION 2: MATERI INTI
-    =========================================== -->
-    <section id="section-materi" class="hidden fade-in space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-[#E36414]">Bagian 2 • Eksplorasi Konsep</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F4C5C] mt-1">Materi Inti Teks Deskripsi</h2>
-        </div>
-        <button onclick="switchSection('lab')" class="self-start px-4 py-2 rounded-xl bg-[#2A9D8F] hover:bg-[#218378] text-white text-xs font-bold shadow-sm transition">
-          Lanjut ke Laboratorium Teks →
-        </button>
-      </div>
-
-      <!-- Accordion / Interactive Tabs -->
-      <div class="space-y-4">
-
-        <!-- Item 1: Pengertian & Tujuan -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <button onclick="toggleAccordion('acc-1')" class="w-full px-6 py-4 flex items-center justify-between text-left bg-[#0F4C5C]/5 hover:bg-[#0F4C5C]/10 transition">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-[#0F4C5C] text-white text-sm font-bold flex items-center justify-center">1</span>
-              <span class="font-bold text-[#0F4C5C]">Pengertian &amp; Tujuan Teks Deskripsi</span>
-            </div>
-            <span id="icon-acc-1" class="text-[#0F4C5C] font-bold text-lg">−</span>
-          </button>
-          <div id="acc-1" class="p-6 space-y-4 text-sm text-slate-700 leading-relaxed">
-            <p><strong>Teks deskripsi</strong> adalah teks yang melukiskan suatu objek (tempat wisata, benda, orang, atau peristiwa budaya) secara rinci dan konkret berdasarkan hasil pengamatan. Tujuannya agar pembaca seolah-olah dapat <strong>melihat, mendengar, mencium, meraba, atau merasakan sendiri</strong> objek yang digambarkan.</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-4 rounded-xl bg-red-50 border border-red-200">
-                <p class="font-bold text-red-800 text-xs uppercase mb-1">❌ Contoh Kalimat Umum (Kurang Jelas)</p>
-                <p class="italic text-red-900">“Pantai Pink di Pulau Komodo sangat bagus dan indah sekali.”</p>
-              </div>
-              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-                <p class="font-bold text-emerald-800 text-xs uppercase mb-1">✅ Contoh Kalimat Perincian (Konkret)</p>
-                <p class="italic text-emerald-900">“Pasir di Pantai Pink berkilau lembut dengan semburat warna merah muda saat diterpa sinar matahari pagi, berpadu dengan air laut biru jernih.”</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Item 2: Struktur Teks Deskripsi -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <button onclick="toggleAccordion('acc-2')" class="w-full px-6 py-4 flex items-center justify-between text-left bg-white hover:bg-slate-50 transition">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-[#2A9D8F] text-white text-sm font-bold flex items-center justify-center">2</span>
-              <span class="font-bold text-[#0F4C5C]">Struktur Teks Deskripsi</span>
-            </div>
-            <span id="icon-acc-2" class="text-[#0F4C5C] font-bold text-lg">+</span>
-          </button>
-          <div id="acc-2" class="hidden p-6 border-t border-slate-100">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <div class="p-4 rounded-xl bg-blue-50 border-t-4 border-blue-600 space-y-2">
-                <h4 class="font-bold text-blue-900">1. Identifikasi (Gambaran Umum)</h4>
-                <p class="text-slate-700">Memperkenalkan nama objek, lokasi geografis, serta gambaran umum mengenai objek yang dideskripsikan.</p>
-                <p class="text-xs italic text-blue-800 bg-white/70 p-2 rounded-lg">Contoh: “Pantan Terong adalah bukit wisata di Takengon, Aceh Tengah, pada ketinggian 1.830 mdpl.”</p>
-              </div>
-              <div class="p-4 rounded-xl bg-emerald-50 border-t-4 border-emerald-600 space-y-2">
-                <h4 class="font-bold text-emerald-900">2. Deskripsi Bagian</h4>
-                <p class="text-slate-700">Berisi rincian bagian-bagian objek secara mendetail (warna, bentuk, suara, suhu, aroma, atau suasana).</p>
-                <p class="text-xs italic text-emerald-800 bg-white/70 p-2 rounded-lg">Contoh: “Dari puncak, kabut tipis menyelimuti perbukitan hijau yang mengelilingi Danau Laut Tawar.”</p>
-              </div>
-              <div class="p-4 rounded-xl bg-amber-50 border-t-4 border-amber-500 space-y-2">
-                <h4 class="font-bold text-amber-900">3. Simpulan / Kesan</h4>
-                <p class="text-slate-700">Bagian penutup berisi kesan pribadi, tanggapan emosional, atau rasa kagum penulis terhadap objek.</p>
-                <p class="text-xs italic text-amber-800 bg-white/70 p-2 rounded-lg">Contoh: “Pesona alam Gayo ini meninggalkan rasa damai yang sulit dilupakan.”</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Item 3: 5 Citraan Pancaindra -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <button onclick="toggleAccordion('acc-3')" class="w-full px-6 py-4 flex items-center justify-between text-left bg-white hover:bg-slate-50 transition">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-[#E36414] text-white text-sm font-bold flex items-center justify-center">3</span>
-              <span class="font-bold text-[#0F4C5C]">5 Citraan Pancaindra</span>
-            </div>
-            <span id="icon-acc-3" class="text-[#0F4C5C] font-bold text-lg">+</span>
-          </button>
-          <div id="acc-3" class="hidden p-6 border-t border-slate-100 space-y-4">
-            <p class="text-sm text-slate-600">Pilih jenis citraan di bawah ini untuk melihat contoh kalimat deskripsi Nusantara:</p>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="showCitraan(0)" class="citraan-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#E36414] text-white transition">👁️ Penglihatan</button>
-              <button onclick="showCitraan(1)" class="citraan-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">👂 Pendengaran</button>
-              <button onclick="showCitraan(2)" class="citraan-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">✋ Perabaan</button>
-              <button onclick="showCitraan(3)" class="citraan-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">👃 Penciuman</button>
-              <button onclick="showCitraan(4)" class="citraan-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">👅 Pengecapan</button>
-            </div>
-            <div id="citraan-card" class="p-5 rounded-xl bg-[#FFFDF7] border-2 border-[#E36414]/30 space-y-2">
-              <p id="citraan-title" class="font-bold text-[#E36414]">Citraan Penglihatan (Visual)</p>
-              <p id="citraan-desc" class="text-xs text-slate-600">Menggambarkan warna, bentuk, cahaya, atau ukuran objek sehingga seolah terlihat oleh mata.</p>
-              <p id="citraan-example" class="text-sm italic font-medium text-slate-800 bg-white p-3 rounded-lg border border-slate-200">
-                “Terumbu karang warna-warni di dasar laut Pantai Ora tampak berkilau jernih bagai permata di balik kaca.”
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Item 4: Majas Personifikasi, Metafora, Simile -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <button onclick="toggleAccordion('acc-4')" class="w-full px-6 py-4 flex items-center justify-between text-left bg-white hover:bg-slate-50 transition">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-purple-600 text-white text-sm font-bold flex items-center justify-center">4</span>
-              <span class="font-bold text-[#0F4C5C]">Majas: Personifikasi, Metafora &amp; Simile</span>
-            </div>
-            <span id="icon-acc-4" class="text-[#0F4C5C] font-bold text-lg">+</span>
-          </button>
-          <div id="acc-4" class="hidden p-6 border-t border-slate-100">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 space-y-2">
-                <h4 class="font-bold text-purple-900">Personifikasi</h4>
-                <p class="text-xs text-slate-700">Memberikan sifat atau perilaku manusia kepada benda mati atau alam.</p>
-                <p class="text-xs italic text-purple-900 bg-white p-2.5 rounded-lg border border-purple-100">“Nyiur pohon kelapa <strong>melambai-lambai ramah</strong> menyambut kedatangan kami.”</p>
-              </div>
-              <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2">
-                <h4 class="font-bold text-indigo-900">Metafora</h4>
-                <p class="text-xs text-slate-700">Membandingkan dua hal secara langsung tanpa kata penghubung (bagai/seperti).</p>
-                <p class="text-xs italic text-indigo-900 bg-white p-2.5 rounded-lg border border-indigo-100">“Raja Ampat adalah <strong>mutiara tersembunyi</strong> dari timur Indonesia.”</p>
-              </div>
-              <div class="p-4 rounded-xl bg-fuchsia-50 border border-fuchsia-200 space-y-2">
-                <h4 class="font-bold text-fuchsia-900">Simile (Perumpamaan)</h4>
-                <p class="text-xs text-slate-700">Membandingkan dua hal menggunakan kata hubung seperti <em>bagai, laksana, seperti</em>.</p>
-                <p class="text-xs italic text-fuchsia-900 bg-white p-2.5 rounded-lg border border-fuchsia-100">“Air laut di dermaga itu jernih <strong>bagai kaca kristal</strong> yang memantulkan langit.”</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Item 5: Kaidah EYD V -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <button onclick="toggleAccordion('acc-5')" class="w-full px-6 py-4 flex items-center justify-between text-left bg-white hover:bg-slate-50 transition">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-amber-600 text-white text-sm font-bold flex items-center justify-center">5</span>
-              <span class="font-bold text-[#0F4C5C]">Kaidah EYD Edisi V</span>
-            </div>
-            <span id="icon-acc-5" class="text-[#0F4C5C] font-bold text-lg">+</span>
-          </button>
-          <div id="acc-5" class="hidden p-6 border-t border-slate-100">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
-                <h4 class="font-bold text-amber-900">Kata Depan <em>di</em> vs Awalan <em>di-</em></h4>
-                <p class="text-xs text-slate-700"><strong>Dipisah</strong> untuk penunjuk tempat: <em>di Toraja, di pinggir</em>.</p>
-                <p class="text-xs text-slate-700"><strong>Digabung</strong> untuk kata kerja pasif: <em>dihiasi, ditambatkan</em>.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
-                <h4 class="font-bold text-amber-900">Huruf Kapital Geografi</h4>
-                <p class="text-xs text-slate-700">Nama geografi yang diikuti nama diri ditulis kapital di awal kata:</p>
-                <p class="text-xs font-semibold text-emerald-800">✅ Pulau Komodo, Gunung Rinjani, Danau Toba</p>
-              </div>
-              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
-                <h4 class="font-bold text-amber-900">Tanda Koma (,) Sapaan</h4>
-                <p class="text-xs text-slate-700">Gunakan koma setelah kata seru dan mengapit sapaan:</p>
-                <p class="text-xs font-semibold text-emerald-800">✅ “Halo, teman-teman, mari kita jelajahi!”</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==========================================
-         SECTION 3: LABORATORIUM TEKS
-    =========================================== -->
-    <section id="section-lab" class="hidden fade-in space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-[#2A9D8F]">Bagian 3 • Bedah Karya</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F4C5C] mt-1">Laboratorium Teks Deskripsi</h2>
-          <p class="text-sm text-slate-600 mt-1">Pilih filter sorotan warna atau <strong>klik langsung kalimat</strong> di dalam teks untuk melihat penjelasan strukturnya!</p>
-        </div>
-      </div>
-
-      <!-- Filter Chips -->
-      <div class="flex flex-wrap gap-2 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-        <button onclick="setLabFilter('all')" data-lab="all" class="lab-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0F4C5C] text-white transition">Tampilkan Semua</button>
-        <button onclick="setLabFilter('identifikasi')" data-lab="identifikasi" class="lab-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 hover:bg-blue-200 transition">● Identifikasi</button>
-        <button onclick="setLabFilter('deskripsi')" data-lab="deskripsi" class="lab-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">● Deskripsi Bagian</button>
-        <button onclick="setLabFilter('simpulan')" data-lab="simpulan" class="lab-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200 transition">● Simpulan</button>
-        <button onclick="setLabFilter('citraan')" data-lab="citraan" class="lab-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-pink-100 text-pink-800 hover:bg-pink-200 transition">● Citraan Pancaindra</button>
-        <button onclick="setLabFilter('majas')" data-lab="majas" class="lab-filter px-3.5 py-1.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800 hover:bg-purple-200 transition">● Majas</button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Teks Deskripsi Interaktif -->
-        <div class="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
-          <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-            <div>
-              <h3 class="text-lg font-extrabold text-[#0F4C5C]">Pesona Senja di Pantai Ora, Maluku Tengah</h3>
-              <p class="text-xs text-slate-500">Klik kalimat mana saja untuk membedah unsur teksnya</p>
-            </div>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-[#0F4C5C]">Contoh Teks</span>
-          </div>
-
-          <div id="lab-text-container" class="text-sm sm:text-base text-slate-800 space-y-4">
-            <p>
-              <span onclick="inspectSentence(0)" data-tags="identifikasi" class="sentence-chip hl-identifikasi">Pantai Ora merupakan salah satu surga bahari yang terletak di Pulau Seram, Maluku Tengah.</span>
-              <span onclick="inspectSentence(1)" data-tags="identifikasi" class="sentence-chip hl-identifikasi">Destinasi wisata ini berada di dekat Taman Nasional Manusela dan terkenal karena suasananya yang tenang serta alami.</span>
-            </p>
-            <p>
-              <span onclick="inspectSentence(2)" data-tags="deskripsi,citraan,majas" class="sentence-chip hl-citraan">Air laut di tepi dermaga tampak begitu jernih bagai kaca kristal sehingga terumbu karang warna-warni terlihat jelas dari atas permukaan.</span>
-              <span onclick="inspectSentence(3)" data-tags="deskripsi,majas" class="sentence-chip hl-majas">Nyiur pohon kelapa di sepanjang pantai melambai-lambai ramah menyambut perahu kami yang perlahan merapat.</span>
-              <span onclick="inspectSentence(4)" data-tags="deskripsi,citraan" class="sentence-chip hl-citraan">Deburan ombak kecil terdengar lembut bersahutan, berpadu dengan semilir angin laut yang terasa sejuk menyentuh kulit.</span>
-              <span onclick="inspectSentence(5)" data-tags="deskripsi" class="sentence-chip hl-deskripsi">Deretan penginapan kayu beratap rumbia berdiri rapi di atas air dangkal dengan jarak yang tertata simetris.</span>
-            </p>
-            <p>
-              <span onclick="inspectSentence(6)" data-tags="simpulan" class="sentence-chip hl-simpulan">Keindahan Pantai Ora saat matahari terbenam sungguh meninggalkan kekaguman mendalam di hati.</span>
-              <span onclick="inspectSentence(7)" data-tags="simpulan" class="sentence-chip hl-simpulan">Kekayaan alam Nusantara ini sudah sepatutnya kita jaga bersama agar tetap lestari.</span>
-            </p>
-          </div>
-        </div>
-
-        <!-- Kotak Penjelasan Otomatis -->
-        <div class="lg:col-span-4 bg-white rounded-2xl p-5 border-2 border-[#0F4C5C]/20 shadow-sm space-y-3 lg:sticky lg:top-32">
-          <div class="flex items-center gap-2 text-[#0F4C5C]">
-            <span class="text-lg">🔎</span>
-            <h4 class="font-bold text-sm uppercase tracking-wider">Penjelasan Otomatis</h4>
-          </div>
-          <div id="lab-inspector-badges" class="flex flex-wrap gap-1.5">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Siap Menganalisis</span>
-          </div>
-          <p id="lab-inspector-sentence" class="text-xs italic text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
-            Klik salah satu kalimat pada teks di sebelah kiri untuk menampilkan hasil analisis struktur, citraan, majas, dan catatan EYD V.
-          </p>
-          <p id="lab-inspector-note" class="text-sm text-slate-800 leading-relaxed">
-            Setiap kalimat dalam teks deskripsi memiliki peran penting—baik untuk memperkenalkan lokasi, merinci objek menggunakan pancaindra, maupun menutup tulisan dengan kesan penulis.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         SECTION 4: LKPD DIGITAL
-    =========================================== -->
-    <section id="section-lkpd" class="hidden fade-in space-y-6">
-      <div class="no-print flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-[#E36414]">Bagian 4 • Praktik Menulis</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F4C5C] mt-1">LKPD Digital: Menulis Teks Deskripsi</h2>
-          <p class="text-sm text-slate-600 mt-1">Susun kerangka dan tulis paragraf utuh tentang wisata atau budaya Nusantara, lalu cetak/simpan sebagai PDF.</p>
-        </div>
-        <button onclick="window.print()" class="self-start px-5 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0b3b48] text-white text-sm font-bold shadow-md flex items-center gap-2 transition">
-          🖨️ Cetak / Simpan ke PDF
-        </button>
-      </div>
-
-      <!-- Header khusus saat cetak PDF -->
-      <div class="print-only border-b-2 border-black pb-3 mb-4">
-        <h2 class="text-xl font-bold">LEMBAR KERJA PESERTA DIDIK (LKPD) — TEKS DESKRIPSI</h2>
-        <p class="text-xs">Bahasa Indonesia Kelas VII (Fase D) • Tema: Jelajah Nusantara</p>
-      </div>
-
-      <div class="lkpd-card bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-        <!-- Identitas Siswa -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-5 border-b border-slate-200">
-          <div>
-            <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Nama Siswa / Kelompok</label>
-            <input id="lkpd-nama" type="text" placeholder="Contoh: Kelompok 1 (Raka, Dinda, ...)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Kelas</label>
-            <input id="lkpd-kelas" type="text" placeholder="Contoh: VII-A" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-[#0F4C5C] mb-1">Pilih Objek Wisata / Budaya Nusantara</label>
-            <select id="lkpd-objek" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]">
-              <option value="Candi Borobudur (Jawa Tengah)">Candi Borobudur (Jawa Tengah)</option>
-              <option value="Raja Ampat (Papua Barat Daya)">Raja Ampat (Papua Barat Daya)</option>
-              <option value="Desa Penglipuran (Bali)">Desa Penglipuran (Bali)</option>
-              <option value="Danau Toba (Sumatera Utara)">Danau Toba (Sumatera Utara)</option>
-              <option value="Pulau Komodo &amp; Pantai Pink (NTT)">Pulau Komodo &amp; Pantai Pink (NTT)</option>
-              <option value="Wisata/Budaya Lokal Daerahku">Wisata/Budaya Lokal Daerahku</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Kerangka Teks -->
-        <div class="space-y-4">
-          <h3 class="font-bold text-[#0F4C5C] text-base">A. Menyusun Kerangka Teks Deskripsi</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
-              <label class="block text-xs font-bold text-blue-900">1. Identifikasi (Nama &amp; Lokasi)</label>
-              <textarea id="lkpd-k1" rows="3" placeholder="Tulis poin lokasi dan gambaran umum objek..." class="w-full rounded-lg border border-blue-200 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white"></textarea>
-            </div>
-            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
-              <label class="block text-xs font-bold text-emerald-900">2. Deskripsi Bagian (Citraan &amp; Majas)</label>
-              <textarea id="lkpd-k2" rows="3" placeholder="Rinci warna, suara, udara, dan gunakan 1 majas..." class="w-full rounded-lg border border-emerald-200 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-400 bg-white"></textarea>
-            </div>
-            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
-              <label class="block text-xs font-bold text-amber-900">3. Simpulan / Kesan Penulis</label>
-              <textarea id="lkpd-k3" rows="3" placeholder="Tulis perasaan kagum atau ajakan melestarikan..." class="w-full rounded-lg border border-amber-200 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400 bg-white"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <!-- Penulisan Paragraf Utuh + Word Counter -->
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-[#0F4C5C] text-base">B. Tulis Teks Deskripsi Utuh</h3>
-            <div class="flex items-center gap-2 text-xs font-semibold">
-              <span class="px-3 py-1 rounded-full bg-teal-50 text-[#0F4C5C] border border-teal-200">
-                Jumlah Kata: <strong id="word-count">0</strong> kata
-              </span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600">
-                Jumlah Karakter: <strong id="char-count">0</strong>
-              </span>
-            </div>
-          </div>
-          <textarea id="lkpd-fulltext" oninput="updateWordCount()" rows="7" placeholder="Kembangkan kerangka di atas menjadi paragraf teks deskripsi yang padu, gunakan minimal 2 citraan pancaindra, 1 majas, serta perhatikan ejaan EYD V (kata depan di, huruf kapital geografi, dan tanda koma)..." class="w-full rounded-xl border border-slate-300 p-4 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"></textarea>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         SECTION 5: REFLEKSI & CEK PEMAHAMAN
-    =========================================== -->
-    <section id="section-refleksi" class="hidden fade-in space-y-6">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-[#2A9D8F]">Bagian 5 • Evaluasi Mandiri</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F4C5C] mt-1">Refleksi &amp; Cek Pemahaman</h2>
-        <p class="text-sm text-slate-600 mt-1">Jawab 5 soal singkat di bawah ini untuk mengecek pemahamanmu, lalu isi refleksi diri.</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Kuis 5 Soal -->
-        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-            <h3 class="font-bold text-[#0F4C5C]">Kuis Cepat (5 Soal Pilihan Ganda)</h3>
-            <span id="quiz-score-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#0F4C5C]/10 text-[#0F4C5C]">Skor: 0 / 100</span>
-          </div>
-
-          <div id="quiz-list" class="space-y-5"></div>
-
-          <div class="pt-2 flex flex-wrap gap-3">
-            <button onclick="resetMiniQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-              ↻ Ulangi Kuis
-            </button>
-          </div>
-        </div>
-
-        <!-- Form Refleksi Diri -->
-        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h3 class="font-bold text-[#0F4C5C] border-b border-slate-200 pb-3">Refleksi Diri Siswa</h3>
-          <div class="space-y-3 text-sm">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">1. Hal paling menarik yang aku pelajari hari ini:</label>
-              <textarea id="ref-1" rows="2" placeholder="Tulis jawaban singkatmu..." class="w-full rounded-xl border border-slate-300 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">2. Bagian materi yang masih membingungkan:</label>
-              <textarea id="ref-2" rows="2" placeholder="Misal: membedakan metafora dan simile..." class="w-full rounded-xl border border-slate-300 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-2">3. Tingkat pemahaman saya terhadap Teks Deskripsi:</label>
-              <div class="flex flex-wrap gap-2">
-                <button onclick="selectMood(this, 'Sangat Paham 😊')" class="mood-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold hover:bg-emerald-50">Sangat Paham 😊</button>
-                <button onclick="selectMood(this, 'Cukup Paham 🙂')" class="mood-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold hover:bg-amber-50">Cukup Paham 🙂</button>
-                <button onclick="selectMood(this, 'Perlu Bimbingan 🤔')" class="mood-btn px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold hover:bg-orange-50">Perlu Bimbingan 🤔</button>
-              </div>
-            </div>
-            <button onclick="saveReflection()" class="w-full mt-2 px-4 py-2.5 rounded-xl bg-[#E36414] hover:bg-[#c8550f] text-white text-sm font-bold shadow-sm transition">
-              Simpan Refleksi Saya
-            </button>
-            <div id="ref-saved-msg" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-              ✅ Terima kasih! Refleksi dirimu berhasil disimpan.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="no-print bg-[#0F4C5C] text-teal-100 text-center py-4 px-4 text-xs mt-8">
-    <p>Modul Ajar Interaktif: Teks Deskripsi — Jelajah Nusantara • Bahasa Indonesia Fase D (SMP Kelas VII)</p>
-  </footer>
-
-  <script>
-    /* ==========================================
-       NAVIGASI ANTAR BAGIAN
-    =========================================== */
-    function switchSection(name) {
-      const sections = ['beranda', 'materi', 'lab', 'lkpd', 'refleksi'];
-      sections.forEach(sec => {
-        const el = document.getElementById(`section-${sec}`);
-        if (el) el.classList.toggle('hidden', sec !== name);
-      });
-
-      // Update desktop nav active state
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        const isActive = btn.getAttribute('data-nav') === name;
-        btn.classList.toggle('border-[#E36414]', isActive);
-        btn.classList.toggle('text-white', isActive);
-        btn.classList.toggle('font-semibold', isActive);
-        btn.classList.toggle('border-transparent', !isActive);
-        btn.classList.toggle('text-teal-100', !isActive);
-      });
-
-      // Update mobile nav active state
-      document.querySelectorAll('[data-nav-mobile]').forEach(btn => {
-        const isActive = btn.getAttribute('data-nav-mobile') === name;
-        btn.classList.toggle('bg-[#E36414]', isActive);
-        btn.classList.toggle('text-white', isActive);
-        btn.classList.toggle('text-teal-100', !isActive);
-      });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  const questions = [
+    {
+      q: "Bagian teks deskripsi yang memperkenalkan nama objek dan lokasi Curug Manglid disebut...",
+      opts: ["Identifikasi", "Deskripsi bagian", "Simpulan", "Amanat"],
+      ans: 0,
+      exp: "Benar! Identifikasi berisi pengenalan umum dan lokasi objek."
+    },
+    {
+      q: "Kalimat 'Gemuruh air terjun Curug Manglid terdengar nyaring' menggunakan citraan indra...",
+      opts: ["Penglihatan", "Pendengaran", "Penciuman", "Pengecapan"],
+      ans: 1,
+      exp: "Tepat! Kata 'gemuruh' dan 'terdengar' merangsang indra pendengaran."
+    },
+    {
+      q: "Kalimat 'Ombak Pantai Palabuhanratu berlari mengejar bibir pantai' mengandung majas...",
+      opts: ["Hiperbola", "Metafora", "Personifikasi", "Simile"],
+      ans: 2,
+      exp: "Mantap! Ombak digambarkan seolah bisa berlari seperti manusia (personifikasi)."
+    },
+    {
+      q: "Penulisan kata depan yang tepat sesuai EYD V adalah...",
+      opts: ["dipantai", "di pantai", "di lihat", "di bawahnya ditulis 'dibawahnya'"],
+      ans: 1,
+      exp: "Betul! Kata depan penunjuk tempat ('di pantai') wajib dipisah."
+    },
+    {
+      q: "Paragraf yang berisi rasa kagum penulis terhadap indahnya senja di Palabuhanratu merupakan bagian...",
+      opts: ["Identifikasi", "Orientasi", "Simpulan / Kesan", "Resolusi"],
+      ans: 2,
+      exp: "Keren! Kamu berhasil menyeberangi semua batu dan tiba di Curug Manglid!"
     }
+  ];
 
-    function toggleMobileNav() {
-      const nav = document.getElementById('mobile-nav');
-      nav.classList.toggle('hidden');
-    }
+  let current = 0;
 
-    /* ==========================================
-       BERANDA: PETA KONSEP INTERAKTIF
-    =========================================== */
-    const CONCEPT_DATA = [
-      {
-        title: "1. Pengertian & Tujuan Teks Deskripsi",
-        desc: "Teks deskripsi bertujuan menggambarkan suatu objek (tempat wisata, benda, atau budaya) secara terperinci sehingga pembaca seolah-olah melihat, mendengar, dan merasakannya sendiri.",
-        accId: "acc-1"
-      },
-      {
-        title: "2. Struktur Teks Deskripsi",
-        desc: "Terdiri dari 3 bagian utama: Identifikasi (nama & lokasi), Deskripsi Bagian (rincian ciri & suasana), dan Simpulan/Kesan (tanggapan penulis).",
-        accId: "acc-2"
-      },
-      {
-        title: "3. Citraan Pancaindra",
-        desc: "Penggunaan diksi yang merangsang indra penglihatan, pendengaran, perabaan, penciuman, dan pengecapan agar suasana terasa nyata.",
-        accId: "acc-3"
-      },
-      {
-        title: "4. Majas Perbandingan",
-        desc: "Majas personifikasi (benda mati bertingkah seperti manusia), metafora (perbandingan langsung), dan simile (perbandingan dengan kata bagai/seperti).",
-        accId: "acc-4"
-      },
-      {
-        title: "5. Kaidah EYD Edisi V",
-        desc: "Fokus pada penulisan kata depan 'di' (dipisah), awalan 'di-' (digabung), huruf kapital nama geografi, dan tanda koma pada sapaan.",
-        accId: "acc-5"
+  function renderStones() {
+    const row = document.getElementById('stonesRow');
+    row.innerHTML = '';
+    for (let i = 0; i <= questions.length; i++) {
+      const st = document.createElement('div');
+      st.className = 'stone' + (i < current ? ' passed' : '');
+      st.textContent = i === 0 ? 'Start' : 'Batu ' + i;
+      if (i === current) {
+        const av = document.createElement('div');
+        av.className = 'player-avatar';
+        av.textContent = '🧑‍🎒';
+        st.appendChild(av);
       }
-    ];
-    let activeConceptIdx = 0;
-
-    function selectConcept(idx) {
-      activeConceptIdx = idx;
-      const data = CONCEPT_DATA[idx];
-      document.getElementById('concept-title').textContent = data.title;
-      document.getElementById('concept-desc').textContent = data.desc;
-
-      document.querySelectorAll('.concept-node').forEach((node, i) => {
-        if (i === idx) {
-          node.classList.add('border-[#0F4C5C]', 'bg-[#0F4C5C]/5');
-          node.classList.remove('border-slate-200', 'bg-white');
-        } else {
-          node.classList.remove('border-[#0F4C5C]', 'bg-[#0F4C5C]/5');
-          node.classList.add('border-slate-200', 'bg-white');
-        }
-      });
+      row.appendChild(st);
     }
+  }
 
-    function goToMateriFromConcept() {
-      switchSection('materi');
-      const targetAcc = CONCEPT_DATA[activeConceptIdx].accId;
-      ['acc-1', 'acc-2', 'acc-3', 'acc-4', 'acc-5'].forEach(id => {
-        const panel = document.getElementById(id);
-        const icon = document.getElementById(`icon-${id}`);
-        if (id === targetAcc) {
-          panel.classList.remove('hidden');
-          icon.textContent = '−';
-        } else {
-          panel.classList.add('hidden');
-          icon.textContent = '+';
-        }
-      });
+  function loadQuestion() {
+    renderStones();
+    const box = document.getElementById('quizBox');
+    if (current >= questions.length) {
+      box.innerHTML = `
+        <h3>🎉 Selamat! Kamu Berhasil Sampai di Curug Manglid!</h3>
+        <p>Semua 5 batu berhasil kamu lompati dengan jawaban yang tepat.</p>
+        <button class="btn-primary" onclick="restartQuiz()">Ulangi Petualangan</button>
+      `;
+      return;
     }
+    const q = questions[current];
+    document.getElementById('questionCounter').textContent = `Batu ${current + 1} dari ${questions.length}`;
+    document.getElementById('questionText').textContent = q.q;
+    const optsBox = document.getElementById('optionsBox');
+    optsBox.innerHTML = '';
+    const fb = document.getElementById('feedbackBox');
+    fb.className = 'feedback';
+    fb.style.display = 'none';
+    document.getElementById('nextBtn').style.display = 'none';
 
-    /* ==========================================
-       MATERI INTI: ACCORDION & CITRAAN
-    =========================================== */
-    function toggleAccordion(id) {
-      const panel = document.getElementById(id);
-      const icon = document.getElementById(`icon-${id}`);
-      const isHidden = panel.classList.contains('hidden');
-      panel.classList.toggle('hidden');
-      icon.textContent = isHidden ? '−' : '+';
-    }
-
-    const CITRAAN_DATA = [
-      {
-        title: "Citraan Penglihatan (Visual)",
-        desc: "Menggambarkan warna, bentuk, cahaya, atau ukuran objek sehingga seolah terlihat oleh mata.",
-        example: "“Terumbu karang warna-warni di dasar laut Pantai Ora tampak berkilau jernih bagai permata di balik kaca.”"
-      },
-      {
-        title: "Citraan Pendengaran (Auditori)",
-        desc: "Menggambarkan bunyi, suara, atau keheningan yang dapat dirasakan oleh telinga.",
-        example: "“Deburan ombak Pantai Parangtritis terdengar bergemuruh bersahutan memecah keheningan senja.”"
-      },
-      {
-        title: "Citraan Perabaan (Taktil)",
-        desc: "Menggambarkan suhu, tekstur halus/kasar, atau sentuhan pada kulit.",
-        example: "“Angin pagi di puncak Bromo berembus dingin menusuk kulit saat menyentuh pagar pembatas kawah.”"
-      },
-      {
-        title: "Citraan Penciuman (Olfaktori)",
-        desc: "Menggambarkan aroma atau bau khas suatu tempat atau benda.",
-        example: "“Aroma rempah cengkih dan kayu manis menyeruak hangat dari dapur rumah adat di Maluku.”"
-      },
-      {
-        title: "Citraan Pengecapan (Gustatori)",
-        desc: "Menggambarkan rasa makanan atau minuman khas daerah.",
-        example: "“Kuah kuning ikan tongkol khas Papua terasa gurih, segar, dan sedikit pedas di lidah.”"
-      }
-    ];
-
-    function showCitraan(idx) {
-      const item = CITRAAN_DATA[idx];
-      document.getElementById('citraan-title').textContent = item.title;
-      document.getElementById('citraan-desc').textContent = item.desc;
-      document.getElementById('citraan-example').textContent = item.example;
-
-      document.querySelectorAll('.citraan-btn').forEach((btn, i) => {
-        if (i === idx) {
-          btn.classList.add('bg-[#E36414]', 'text-white');
-          btn.classList.remove('bg-slate-100', 'text-slate-700');
-        } else {
-          btn.classList.remove('bg-[#E36414]', 'text-white');
-          btn.classList.add('bg-slate-100', 'text-slate-700');
-        }
-      });
-    }
-
-    /* ==========================================
-       LABORATORIUM TEKS
-    =========================================== */
-    const LAB_SENTENCES = [
-      {
-        badges: [{ text: "Identifikasi", cls: "bg-blue-100 text-blue-800" }, { text: "EYD V: Kapital", cls: "bg-amber-100 text-amber-800" }],
-        text: "Pantai Ora merupakan salah satu surga bahari yang terletak di Pulau Seram, Maluku Tengah.",
-        note: "Bagian Identifikasi memperkenalkan nama objek (Pantai Ora) dan lokasinya. Perhatikan huruf kapital pada nama geografi 'Pulau Seram' dan 'Maluku Tengah', serta kata depan 'di' yang dipisah."
-      },
-      {
-        badges: [{ text: "Identifikasi", cls: "bg-blue-100 text-blue-800" }],
-        text: "Destinasi wisata ini berada di dekat Taman Nasional Manusela dan terkenal karena suasananya yang tenang serta alami.",
-        note: "Melanjutkan gambaran umum tentang lokasi dan ciri khas utama pantai sebagai tempat wisata yang tenang."
-      },
-      {
-        badges: [{ text: "Deskripsi Bagian", cls: "bg-emerald-100 text-emerald-800" }, { text: "Citraan Penglihatan", cls: "bg-pink-100 text-pink-800" }, { text: "Majas Simile", cls: "bg-purple-100 text-purple-800" }],
-        text: "Air laut di tepi dermaga tampak begitu jernih bagai kaca kristal sehingga terumbu karang warna-warni terlihat jelas dari atas permukaan.",
-        note: "Kalimat ini merinci kejernihan air dengan citraan penglihatan (terumbu karang warna-warni) sekaligus memakai majas simile ('bagai kaca kristal')."
-      },
-      {
-        badges: [{ text: "Deskripsi Bagian", cls: "bg-emerald-100 text-emerald-800" }, { text: "Majas Personifikasi", cls: "bg-purple-100 text-purple-800" }],
-        text: "Nyiur pohon kelapa di sepanjang pantai melambai-lambai ramah menyambut perahu kami yang perlahan merapat.",
-        note: "Menggunakan majas personifikasi karena pohon kelapa digambarkan memiliki perilaku manusia ('melambai-lambai ramah menyambut')."
-      },
-      {
-        badges: [{ text: "Deskripsi Bagian", cls: "bg-emerald-100 text-emerald-800" }, { text: "Citraan Pendengaran & Perabaan", cls: "bg-pink-100 text-pink-800" }],
-        text: "Deburan ombak kecil terdengar lembut bersahutan, berpadu dengan semilir angin laut yang terasa sejuk menyentuh kulit.",
-        note: "Memadukan dua citraan sekaligus: pendengaran ('deburan ombak terdengar lembut') dan perabaan ('angin laut terasa sejuk menyentuh kulit')."
-      },
-      {
-        badges: [{ text: "Deskripsi Bagian", cls: "bg-emerald-100 text-emerald-800" }],
-        text: "Deretan penginapan kayu beratap rumbia berdiri rapi di atas air dangkal dengan jarak yang tertata simetris.",
-        note: "Memberikan perincian visual yang konkret tentang bentuk bangunan penginapan di Pantai Ora."
-      },
-      {
-        badges: [{ text: "Simpulan / Kesan", cls: "bg-amber-100 text-amber-800" }],
-        text: "Keindahan Pantai Ora saat matahari terbenam sungguh meninggalkan kekaguman mendalam di hati.",
-        note: "Bagian Simpulan/Kesan mengungkapkan perasaan kagum penulis setelah menikmati keindahan objek."
-      },
-      {
-        badges: [{ text: "Simpulan / Kesan", cls: "bg-amber-100 text-amber-800" }],
-        text: "Kekayaan alam Nusantara ini sudah sepatutnya kita jaga bersama agar tetap lestari.",
-        note: "Penutup yang memuat pesan moral/ajakan untuk menjaga kelestarian alam Nusantara."
-      }
-    ];
-
-    function setLabFilter(tag) {
-      document.querySelectorAll('.lab-filter').forEach(btn => {
-        if (btn.getAttribute('data-lab') === tag) {
-          btn.classList.add('ring-2', 'ring-offset-1', 'ring-[#0F4C5C]');
-        } else {
-          btn.classList.remove('ring-2', 'ring-offset-1', 'ring-[#0F4C5C]');
-        }
-      });
-
-      document.querySelectorAll('.sentence-chip').forEach(chip => {
-        const tags = chip.getAttribute('data-tags').split(',');
-        chip.classList.remove('hl-none', 'hl-identifikasi', 'hl-deskripsi', 'hl-simpulan', 'hl-citraan', 'hl-majas');
-        if (tag === 'all') {
-          // Restore default primary highlight
-          if (tags.includes('citraan')) chip.classList.add('hl-citraan');
-          else if (tags.includes('majas')) chip.classList.add('hl-majas');
-          else if (tags.includes('identifikasi')) chip.classList.add('hl-identifikasi');
-          else if (tags.includes('simpulan')) chip.classList.add('hl-simpulan');
-          else chip.classList.add('hl-deskripsi');
-        } else if (tags.includes(tag)) {
-          chip.classList.add(`hl-${tag}`);
-        } else {
-          chip.classList.add('hl-none');
-        }
-      });
-    }
-
-    function inspectSentence(idx) {
-      const data = LAB_SENTENCES[idx];
-      document.querySelectorAll('.sentence-chip').forEach((chip, i) => {
-        chip.classList.toggle('sentence-selected', i === idx);
-      });
-      const badgesBox = document.getElementById('lab-inspector-badges');
-      badgesBox.innerHTML = data.badges
-        .map(b => `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${b.cls}">${b.text}</span>`)
-        .join('');
-      document.getElementById('lab-inspector-sentence').textContent = `“${data.text}”`;
-      document.getElementById('lab-inspector-note').textContent = data.note;
-    }
-
-    /* ==========================================
-       LKPD DIGITAL: WORD COUNTER
-    =========================================== */
-    function updateWordCount() {
-      const text = document.getElementById('lkpd-fulltext').value;
-      const trimmed = text.trim();
-      const words = trimmed ? trimmed.split(/\s+/).length : 0;
-      document.getElementById('word-count').textContent = words;
-      document.getElementById('char-count').textContent = text.length;
-    }
-
-    /* ==========================================
-       REFLEKSI & KUIS 5 SOAL
-    =========================================== */
-    const MINI_QUIZ = [
-      {
-        q: "Bagian teks deskripsi yang berisi nama objek, lokasi, dan gambaran umum disebut...",
-        opts: ["Identifikasi", "Deskripsi bagian", "Simpulan", "Resolusi"],
-        ans: 0,
-        fb: "Tepat! Identifikasi adalah bagian pembuka yang memperkenalkan nama objek dan lokasinya."
-      },
-      {
-        q: "“Deburan ombak terdengar bersahutan memecah keheningan senja.” Kalimat tersebut menggunakan citraan...",
-        opts: ["Penglihatan", "Pendengaran", "Perabaan", "Penciuman"],
-        ans: 1,
-        fb: "Benar! Kata 'deburan' dan 'terdengar' merangsang indra pendengaran."
-      },
-      {
-        q: "“Nyiur kelapa melambai ramah menyambut perahu kami.” Kalimat tersebut mengandung majas...",
-        opts: ["Metafora", "Simile", "Personifikasi", "Hiperbola"],
-        ans: 2,
-        fb: "Benar! Majas personifikasi memberi sifat manusia ('melambai ramah') pada pohon kelapa."
-      },
-      {
-        q: "Manakah penulisan kata depan 'di' dan awalan 'di-' yang BENAR sesuai EYD V?",
-        opts: ["ditoraja dan di hiasi", "di Toraja dan dihiasi", "diToraja dan dihiasi", "di Toraja dan di hiasi"],
-        ans: 1,
-        fb: "Tepat! 'di Toraja' dipisah karena penunjuk tempat, sedangkan 'dihiasi' digabung karena kata kerja pasif."
-      },
-      {
-        q: "“Air laut itu jernih bagai kaca kristal.” Kata 'bagai' menandai penggunaan majas...",
-        opts: ["Simile", "Metafora", "Personifikasi", "Ironi"],
-        ans: 0,
-        fb: "Benar! Majas simile menggunakan kata pembanding eksplisit seperti bagai, laksana, atau seperti."
-      }
-    ];
-
-    let quizAnswers = {};
-
-    function renderMiniQuiz() {
-      const container = document.getElementById('quiz-list');
-      container.innerHTML = MINI_QUIZ.map((item, qIdx) => {
-        const chosen = quizAnswers[qIdx];
-        const answered = chosen !== undefined;
-        const isCorrect = answered && chosen === item.ans;
-
-        return `
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-            <p class="text-sm font-bold text-slate-800">${qIdx + 1}. ${item.q}</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${item.opts.map((opt, oIdx) => {
-                let btnCls = "bg-white border-slate-200 text-slate-700 hover:bg-teal-50";
-                if (answered) {
-                  if (oIdx === item.ans) btnCls = "bg-emerald-100 border-emerald-500 text-emerald-900 font-bold";
-                  else if (oIdx === chosen && oIdx !== item.ans) btnCls = "bg-red-100 border-red-400 text-red-900";
-                }
-                return `<button onclick="answerMiniQuiz(${qIdx}, ${oIdx})" ${answered ? 'disabled' : ''} class="text-left px-3 py-2 rounded-lg border text-xs transition ${btnCls}">${opt}</button>`;
-              }).join('')}
-            </div>
-            ${answered ? `<p class="text-xs font-medium ${isCorrect ? 'text-emerald-700' : 'text-red-700'} pt-1">${isCorrect ? '✅ ' : '❌ '}${item.fb}</p>` : ''}
-          </div>
-        `;
-      }).join('');
-
-      const score = Object.entries(quizAnswers).reduce((sum, [qIdx, oIdx]) => {
-        return sum + (MINI_QUIZ[qIdx].ans === oIdx ? 20 : 0);
-      }, 0);
-      document.getElementById('quiz-score-badge').textContent = `Skor: ${score} / 100`;
-    }
-
-    function answerMiniQuiz(qIdx, oIdx) {
-      if (quizAnswers[qIdx] !== undefined) return;
-      quizAnswers[qIdx] = oIdx;
-      renderMiniQuiz();
-    }
-
-    function resetMiniQuiz() {
-      quizAnswers = {};
-      renderMiniQuiz();
-    }
-
-    let selectedMood = "";
-    function selectMood(btn, mood) {
-      selectedMood = mood;
-      document.querySelectorAll('.mood-btn').forEach(b => {
-        b.classList.remove('bg-[#0F4C5C]', 'text-white', 'border-[#0F4C5C]');
-      });
-      btn.classList.add('bg-[#0F4C5C]', 'text-white', 'border-[#0F4C5C]');
-    }
-
-    function saveReflection() {
-      document.getElementById('ref-saved-msg').classList.remove('hidden');
-    }
-
-    // Initialize on load
-    window.addEventListener('DOMContentLoaded', () => {
-      renderMiniQuiz();
-      setLabFilter('all');
+    q.opts.forEach((opt, idx) => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = opt;
+      b.onclick = () => checkAnswer(idx);
+      optsBox.appendChild(b);
     });
-  </script>
+  }
+
+  function checkAnswer(idx) {
+    const q = questions[current];
+    const fb = document.getElementById('feedbackBox');
+    if (idx === q.ans) {
+      fb.className = 'feedback ok';
+      fb.textContent = '✅ ' + q.exp;
+      document.getElementById('nextBtn').style.display = 'inline-block';
+      document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+    } else {
+      fb.className = 'feedback no';
+      fb.textContent = '💦 Ups, hampir terpeleset! Coba pilih jawaban lain ya.';
+    }
+    fb.style.display = 'block';
+  }
+
+  function nextQuestion() {
+    current++;
+    loadQuestion();
+  }
+
+  function restartQuiz() {
+    current = 0;
+    document.getElementById('quizBox').innerHTML = `
+      <div id="questionCounter" style="font-weight:700; color:var(--primary); margin-bottom:0.35rem;"></div>
+      <h3 id="questionText"></h3>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <button class="btn-primary" id="nextBtn" style="display:none;" onclick="nextQuestion()">Lompat ke Soal Berikutnya ➜</button>
+    `;
+    loadQuestion();
+  }
+
+  loadQuestion();
+</script>
 </body>
 </html>
